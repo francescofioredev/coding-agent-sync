@@ -18,7 +18,7 @@ jobs:
       - name: Run tests
         run: |
           cd skills/coding-agent-sync
-          python3 -m pytest tests -v
+          python3 -m unittest discover -s tests -v
 
       - name: Package skill
         run: |
