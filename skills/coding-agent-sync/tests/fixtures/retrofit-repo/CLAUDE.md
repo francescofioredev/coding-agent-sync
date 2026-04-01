@@ -1,0 +1,2 @@
+- Read the existing API contracts first.
+- Prefer incremental changes.

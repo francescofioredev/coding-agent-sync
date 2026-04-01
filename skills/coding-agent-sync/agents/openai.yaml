@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Agent Interop"
+  short_description: "Single-source multi-agent repo setup"
+  default_prompt: "Use $coding-agent-sync to standardize this repository around agents.yaml and regenerate compatible agent instruction files."

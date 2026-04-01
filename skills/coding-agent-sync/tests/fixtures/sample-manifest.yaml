@@ -1,0 +1,111 @@
+version: 1
+project:
+  name: "sample-repo"
+  summary: "Canonical project instructions for multiple coding agents."
+  stack:
+    - "Next.js"
+    - "Supabase"
+  context:
+    - "Hackathon MVP repository."
+read_first:
+  - "agents.yaml"
+  - "README.md"
+commands:
+  dev: "pnpm dev"
+  lint: "pnpm lint"
+  typecheck: "pnpm typecheck"
+  build: "pnpm build"
+  verify: "pnpm verify"
+  test: "pnpm test"
+constraints:
+  non_goals:
+    - "Do not expand scope beyond the brief."
+  forbidden_changes:
+    - "Do not hand-edit generated agent instruction files."
+  change_control:
+    - "Edit agents.yaml first."
+workflow:
+  planning:
+    - "Review the manifest before coding."
+  review:
+    - "Summarize user-visible changes and validation."
+  branching:
+    - "Keep changes scoped."
+  merge_gates:
+    - "Run sync and doctor before merge."
+definition_of_done:
+  - "Manifest remains the only hand-edited source of truth."
+delegates:
+  -
+    name: "api-designer"
+    summary: "Design API contracts before implementation."
+    instructions:
+      - "Keep schemas explicit."
+      - "Call out breaking changes."
+    sources:
+      - "agents.yaml"
+rules:
+  global:
+    -
+      name: "core"
+      targets:
+        - "all"
+      instructions:
+        - "Use agents.yaml as the source of truth."
+        - "Regenerate derived files after manifest changes."
+      sources:
+        - "agents.yaml"
+    -
+      name: "claude-only"
+      targets:
+        - "claude"
+      instructions:
+        - "Delegate specialist work through .claude/agents when useful."
+      sources:
+        - "agents.yaml"
+  scoped:
+    -
+      name: "frontend"
+      targets:
+        - "cursor"
+        - "windsurf"
+        - "continue"
+        - "cline"
+      globs:
+        - "src/components/**"
+      instructions:
+        - "Prefer small presentational components."
+      sources:
+        - "agents.yaml"
+adapters:
+  codex:
+    enabled: true
+    path: "AGENTS.md"
+  claude:
+    enabled: true
+    path: "CLAUDE.md"
+    delegates_dir: ".claude/agents"
+  gemini:
+    enabled: true
+    path: "GEMINI.md"
+  copilot:
+    enabled: true
+    path: ".github/copilot-instructions.md"
+  cursor:
+    enabled: true
+    rules_dir: ".cursor/rules"
+  windsurf:
+    enabled: true
+    rules_dir: ".windsurf/rules"
+  continue:
+    enabled: true
+    rules_dir: ".continue/rules"
+  cline:
+    enabled: true
+    rules_dir: ".clinerules"
+  zed:
+    enabled: true
+    mode: "compat"
+  antigravity:
+    enabled: true
+    mode: "fallback"

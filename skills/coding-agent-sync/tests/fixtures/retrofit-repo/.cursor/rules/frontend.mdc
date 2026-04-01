@@ -1,0 +1,8 @@
+---
+description: "Frontend guidance"
+globs:
+  - "src/components/**"
+---
+# Frontend guidance
+
+- Keep components small.

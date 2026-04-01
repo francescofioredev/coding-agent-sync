@@ -1,0 +1,12 @@
+{
+  "name": "coding-agent-sync",
+  "version": "1.0.0",
+  "description": "Standardize a repository around a single agents.yaml source of truth and regenerate compatible instruction files for multiple coding agents (Codex, Claude, Gemini, Copilot, Cursor, Windsurf, Continue, Cline).",
+  "author": {
+    "name": "Francesco Fiore"
+  },
+  "repository": "https://github.com/francescofioredev/coding-agent-sync",
+  "license": "MIT",
+  "keywords": ["agents", "interop", "sync", "coding-agents", "multi-agent", "config"],
+  "skills": "./skills/"
+}

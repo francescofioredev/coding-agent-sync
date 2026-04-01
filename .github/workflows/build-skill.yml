@@ -1,0 +1,41 @@
+name: Build Skill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/coding-agent-sync/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run tests
+        run: |
+          cd skills/coding-agent-sync
+          python3 -m pytest tests -v
+
+      - name: Package skill
+        run: |
+          cd skills
+          zip -r ../coding-agent-sync.skill coding-agent-sync/ -x '*.DS_Store' '*__pycache__*' '*.pytest_cache*'
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coding-agent-sync.skill
+          path: coding-agent-sync.skill
+
+      - name: Commit updated skill file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add coding-agent-sync.skill
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "build: regenerate coding-agent-sync.skill"
+          git push

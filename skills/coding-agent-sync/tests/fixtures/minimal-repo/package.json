@@ -1,0 +1,11 @@
+{
+  "name": "minimal-repo",
+  "scripts": {
+    "dev": "next dev",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "build": "next build",
+    "test": "vitest run",
+    "verify": "npm run lint && npm run typecheck && npm run test"
+  }
+}
